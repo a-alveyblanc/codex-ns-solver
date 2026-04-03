@@ -67,16 +67,6 @@ class TaylorGreenResult:
     divergence_l2: float
 
 
-@dataclass(frozen=True)
-class TaylorGreenFields:
-    result: TaylorGreenResult
-    node_x: np.ndarray
-    node_y: np.ndarray
-    velocity_u: np.ndarray
-    velocity_v: np.ndarray
-    pressure: np.ndarray
-
-
 class PeriodicNavierStokesDG:
     def __init__(self, actx: PyOpenCLArrayContext, *, nel_1d: int, order: int,
                  viscosity: float) -> None:
@@ -230,13 +220,8 @@ def _vector_l2_error(actx: PyOpenCLArrayContext, solver: PeriodicNavierStokesDG,
     return _device_scalar_to_float(actx, integral(solver.dcoll, "vol", error_density)) ** 0.5
 
 
-def _dof_array_to_numpy(actx: PyOpenCLArrayContext, field) -> np.ndarray:
-    return np.concatenate([actx.to_numpy(group).reshape(-1) for group in field])
-
-
-def solve_taylor_green_fields(*, nel_1d: int = 4, order: int = 1,
-                              viscosity: float = 0.01, dt: float = 0.0025,
-                              final_time: float = 0.05) -> TaylorGreenFields:
+def run_taylor_green(*, nel_1d: int = 4, order: int = 1, viscosity: float = 0.01,
+                     dt: float = 0.0025, final_time: float = 0.05) -> TaylorGreenResult:
     actx = _make_actx()
     solver = PeriodicNavierStokesDG(
         actx, nel_1d=nel_1d, order=order, viscosity=viscosity
@@ -266,33 +251,13 @@ def solve_taylor_green_fields(*, nel_1d: int = 4, order: int = 1,
         ),
     ) ** 0.5
 
-    result = TaylorGreenResult(
+    return TaylorGreenResult(
         steps=step,
         final_time=time,
         velocity_l2_error=_vector_l2_error(actx, solver, velocity, exact_velocity),
         pressure_l2_error=_l2_error(actx, solver, pressure, exact_pressure),
         divergence_l2=divergence_l2,
     )
-
-    return TaylorGreenFields(
-        result=result,
-        node_x=_dof_array_to_numpy(actx, solver.nodes[0]),
-        node_y=_dof_array_to_numpy(actx, solver.nodes[1]),
-        velocity_u=_dof_array_to_numpy(actx, velocity[0]),
-        velocity_v=_dof_array_to_numpy(actx, velocity[1]),
-        pressure=_dof_array_to_numpy(actx, pressure),
-    )
-
-
-def run_taylor_green(*, nel_1d: int = 4, order: int = 1, viscosity: float = 0.01,
-                     dt: float = 0.0025, final_time: float = 0.05) -> TaylorGreenResult:
-    return solve_taylor_green_fields(
-        nel_1d=nel_1d,
-        order=order,
-        viscosity=viscosity,
-        dt=dt,
-        final_time=final_time,
-    ).result
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:

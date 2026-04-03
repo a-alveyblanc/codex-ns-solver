@@ -15,18 +15,9 @@ closed-form Taylor-Green pressure field.
 ## Repository layout
 
 - `src/ns_solver/grudge_navier_stokes.py`: solver and CLI entry point
-- `scripts/generate_readme_visual.py`: generates the README visualization asset
 - `tests/test_taylor_green.py`: smoke test
 - `environment.yml`: conda environment for local use and CI
 - `.github/workflows/tests.yml`: GitHub Actions test workflow
-
-## Visualization
-
-![Taylor-Green solve visualization](docs/assets/taylor-green-solve.svg)
-
-This figure shows a short periodic Taylor-Green run at `t = 0.05`. Node color
-encodes the projection pressure, and arrow direction and length encode the
-velocity field.
 
 ## Environment
 
@@ -56,12 +47,6 @@ XDG_CACHE_HOME=$PWD/.cache .conda-env/bin/ns-solver
 
 ```bash
 XDG_CACHE_HOME=$PWD/.cache .conda-env/bin/python -m pytest
-```
-
-To regenerate the README figure:
-
-```bash
-XDG_CACHE_HOME=$PWD/.cache .conda-env/bin/python scripts/generate_readme_visual.py
 ```
 
 ## GitHub
