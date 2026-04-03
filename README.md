@@ -15,9 +15,18 @@ closed-form Taylor-Green pressure field.
 ## Repository layout
 
 - `src/ns_solver/grudge_navier_stokes.py`: solver and CLI entry point
+- `scripts/generate_readme_visual.py`: generates the README solve visualization
 - `tests/test_taylor_green.py`: smoke test
 - `environment.yml`: conda environment for local use and CI
 - `.github/workflows/tests.yml`: GitHub Actions test workflow
+
+## Visualization
+
+![Taylor-Green pressure field](docs/assets/taylor-green-pressure-field.svg)
+
+This figure comes from a denser DG run with `12x12` elements at polynomial
+order `2`. The background is the projection pressure field, and the overlaid
+streamlines and vectors show the velocity field.
 
 ## Environment
 
@@ -48,6 +57,15 @@ XDG_CACHE_HOME=$PWD/.cache .conda-env/bin/ns-solver
 ```bash
 XDG_CACHE_HOME=$PWD/.cache .conda-env/bin/python -m pytest
 ```
+
+To regenerate the README figure:
+
+```bash
+XDG_CACHE_HOME=$PWD/.cache .conda-env/bin/python scripts/generate_readme_visual.py
+```
+
+The solver now prefers an OpenCL GPU automatically when one is visible to
+PyOpenCL. You can also force device selection with `NS_SOLVER_CL_DEVICE=<name-fragment>`.
 
 ## GitHub
 
