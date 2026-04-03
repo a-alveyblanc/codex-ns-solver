@@ -1,0 +1,28 @@
+# Local environments
+.venv/
+.conda-env/
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+
+# Runtime caches
+.cache/
+
+# Editor/OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Local tool metadata
+.codex

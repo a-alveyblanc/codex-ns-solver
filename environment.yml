@@ -1,0 +1,24 @@
+name: ns-solver
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - git
+  - numpy
+  - scipy
+  - pyopencl
+  - pocl
+  - pytest
+  - pip:
+      - pytools
+      - git+https://github.com/inducer/pymbolic.git
+      - git+https://github.com/inducer/cgen.git
+      - git+https://github.com/inducer/genpy.git
+      - git+https://github.com/inducer/modepy.git
+      - git+https://github.com/inducer/pyvisfile.git
+      - git+https://github.com/inducer/loopy.git
+      - git+https://github.com/inducer/pytato.git
+      - git+https://github.com/inducer/arraycontext.git
+      - git+https://github.com/inducer/meshmode.git
+      - git+https://github.com/inducer/grudge.git

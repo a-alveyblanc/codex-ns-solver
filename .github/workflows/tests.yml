@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: ns-solver
+          environment-file: environment.yml
+          python-version: "3.12"
+          auto-activate-base: false
+
+      - name: Install package
+        shell: bash -l {0}
+        run: pip install -e . --no-build-isolation
+
+      - name: Run tests
+        shell: bash -l {0}
+        env:
+          XDG_CACHE_HOME: ${{ github.workspace }}/.cache
+        run: python -m pytest -q

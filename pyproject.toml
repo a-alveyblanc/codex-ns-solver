@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ns-solver"
+version = "0.1.0"
+description = "Naive 2D incompressible Navier-Stokes solver built on grudge."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{name = "OpenAI Codex"}]
+
+[project.urls]
+Repository = "https://github.com/your-org/ns-solver"
+
+[project.scripts]
+ns-solver = "ns_solver.grudge_navier_stokes:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
